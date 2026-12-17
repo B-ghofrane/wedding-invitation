@@ -1,7 +1,6 @@
 // 1. Opening Envelope Animation
 const opening = document.getElementById("opening");
 const openSeal = document.getElementById("openSeal");
-const butterflies = document.querySelectorAll(".butterfly");
 
 openSeal.addEventListener("click", function () {
     opening.classList.add("opened");
@@ -11,16 +10,6 @@ openSeal.addEventListener("click", function () {
         opening.classList.add("dismissed");
     }, 1600);
 
-    // Subtle gentle side-drift after flying to the sides
-    setTimeout(function () {
-        butterflies.forEach((b, index) => {
-            setInterval(() => {
-                if (!document.body.classList.contains("invitation-opened")) return;
-                const driftY = (Math.sin(Date.now() / 1200 + index) * 14);
-                b.style.marginTop = `${driftY}px`;
-            }, 80);
-        });
-    }, 1800);
 });
 
 // 2. Wedding Countdown (June 13, 2027 at 18:00)
