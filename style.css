@@ -12,9 +12,9 @@ html {
 
 body {
     background-color: #faf9f6;
-    background-image: url("image/lace-background.jpg");
-    background-size: cover;
-    background-position: center;
+    background-image: none;
+    background-size: 100% 100%;
+    background-position: center top;
     background-repeat: no-repeat;
     color: #55504c;
     font-family: 'Cormorant Garamond', serif;
@@ -24,13 +24,15 @@ body {
 
 /* Fix mobile lace background */
 body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image: url("image/lace-background.jpg");
-    background-size: cover;
-    background-position: center;
-    z-index: -1;
+    content: none;
+}
+@media (max-width: 680px) {
+    body {
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+        background-attachment: scroll;
+    }
 }
 
 section {
@@ -43,13 +45,8 @@ section {
 }
 
 section:not(.opening) {
-    background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: blur(2px);
-}
-
-section.save-date,
-section.location {
-    background: rgba(244, 241, 235, 0.85);
+    background:rgba(244, 241, 235, 0.85);
+    background-image: url("image/background2.jpeg");
 }
 
 /* Typography */
@@ -59,16 +56,21 @@ section.location {
     text-transform: uppercase;
     letter-spacing: 3px;
     line-height: 2.2;
-    color: #8c847a;
+    color: #96610b;
+    font-weight: bold;
 }
 
 h1 {
     font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
     font-size: clamp(46px, 7.5vw, 76px);
     font-weight: 400;
-    color: #6b645e;
+    color: #a26b3a;
     line-height: 1.15;
     letter-spacing: 1px;
+    text-shadow:
+        0 0 8px rgba(255, 223, 150, 0.75),
+        0 0 20px rgba(212, 163, 75, 0.45),
+        0 0 38px rgba(150, 97, 11, 0.25);
 }
 
 h2 {
@@ -76,19 +78,21 @@ h2 {
     font-weight: 400;
     margin: 15px 0;
     color: #55504c;
+    font-weight: bold;
 }
 
 h3 {
     font-size: clamp(22px, 3.5vw, 28px);
     font-weight: 500;
     margin: 10px 0 20px;
-    color: #77716b;
+    color: #55504c;
+    font-weight: bold;
 }
 
 .divider {
     width: 50px;
     height: 1px;
-    background: #c5bdb2;
+    background: transparent;
     margin: 25px auto;
 }
 
@@ -97,8 +101,8 @@ h3 {
     display: inline-block;
     margin-top: 25px;
     padding: 14px 34px;
-    border: 1px solid #aaa49b;
-    color: #6b645e;
+    border: 1px solid #1a0f05;
+    color: #1a0f05;
     text-decoration: none;
     font-family: 'Montserrat', sans-serif;
     font-size: 11px;
@@ -113,9 +117,6 @@ h3 {
     border-color: #6b645e;
 }
 
-/* ================= OPENING ENVELOPE ================= */
-/* ================= LUXURY ENVELOPE OPENING ================= */
-/* ================= EMBOSSED FLORAL & PEARL SEAL OPENING ================= */
 .opening {
     position: fixed;
     inset: 0;
@@ -123,7 +124,7 @@ h3 {
     height: 100vh;
     z-index: 100;
     overflow: hidden;
-    background: #fbf9f6;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -139,7 +140,7 @@ h3 {
 
 .fold {
     position: absolute;
-    transition: transform 1.55s cubic-bezier(0.72, 0, 0.22, 1);
+    transition: transform 2.5s cubic-bezier(0.65, 0, 0.35, 1);
     overflow: hidden;
 }
 
@@ -148,7 +149,7 @@ h3 {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: url("image/lace-background.jpg");
+    background-image: none;
     background-size: cover;
     background-position: center;
     opacity: 0.16;
@@ -180,6 +181,7 @@ h3 {
     inset: 0 0 45% 0;
     background: linear-gradient(180deg, #f7f4ee 0%, #ffffff 100%);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
     z-index: 4;
 }
 
@@ -228,7 +230,7 @@ h3 {
     flex-direction: column;
     align-items: center;
     gap: 18px;
-    transition: opacity 0.55s ease, transform 0.55s ease;
+    transition: opacity 1.8s ease, transform 1.8s ease;
 }
 
 .invite-caption {
@@ -310,24 +312,20 @@ h3 {
 
 /* Open Flaps Animation */
 .opening.opened .fold-top {
-    transform: translateY(-112%);
+    transform: rotateX(180deg);
 }
 
-.opening.opened .fold-right {
-    transform: translateX(112%);
-}
+.opening.opened .fold-right ,
+.opening.opened .fold-left ,
 
 .opening.opened .fold-bottom {
-    transform: translateY(112%);
+    transform: none;
 }
 
-.opening.opened .fold-left {
-    transform: translateX(-112%);
-}
 
 .opening.opened .seal-overlay {
     opacity: 0;
-    transform: scale(0.8);
+    transform: scale(0.85);
     pointer-events: none;
 }
 
@@ -389,6 +387,8 @@ h3 {
     font-size: 14px;
     letter-spacing: 1.5px;
     margin-bottom: 20px;
+    font-weight: bold; 
+    color: #96610b;
 }
 
 .ampersand {
@@ -396,7 +396,7 @@ h3 {
     font-family: 'Cormorant Garamond', serif;
     font-size: 32px;
     font-style: italic;
-    color: #bcb5aa;
+    color: #96610b;
     margin: 6px 0;
 }
 
@@ -579,55 +579,7 @@ h3 {
     overflow: visible;
 }
 
-/* Gentle breeze wave on the ribbon tails */
-.bow-tail-left {
-    transform-origin: 120px 50px;
-    animation: swayLeft 3.8s ease-in-out infinite alternate;
-}
 
-.bow-tail-right {
-    transform-origin: 134px 50px;
-    animation: swayRight 4.2s ease-in-out infinite alternate;
-}
-
-.bow-loop-left {
-    transform-origin: 124px 46px;
-    animation: breatheLoop 3.5s ease-in-out infinite alternate;
-}
-
-.bow-loop-right {
-    transform-origin: 134px 46px;
-    animation: breatheLoop 3.5s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes bowFloat {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-4px) rotate(-1.5deg); }
-}
-
-@keyframes swayLeft {
-    0% { transform: rotate(0deg) skewX(0deg); }
-    100% { transform: rotate(3.5deg) skewX(-2deg); }
-}
-
-@keyframes swayRight {
-    0% { transform: rotate(0deg) skewX(0deg); }
-    100% { transform: rotate(-3deg) skewX(2deg); }
-}
-
-@keyframes breatheLoop {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.03); }
-}
-
-@media (max-width: 680px) {
-    .corner-bow {
-        width: 155px;
-        height: 132px;
-        bottom: -4px;
-        right: -6px;
-    }
-}
 /* ================= BACKGROUND MUSIC BUTTON ================= */
 .music-btn {
     position: fixed;
@@ -694,4 +646,18 @@ img, svg, iframe {
     border-radius: 0;
     border: none;
     box-shadow: none;
+}
+/* First: top flap opens */
+.opening.opened .fold-top {
+    transform: rotateX(180deg);
+    transform-origin: top center;
+    transition-delay: 0.5s;
+}
+
+/* Second: all remaining envelope parts move together */
+.opening.opened .fold-bottom,
+.opening.opened .fold-left,
+.opening.opened .fold-right {
+    transform: translateY(100vh);
+    transition-delay: 2.5s;
 }
